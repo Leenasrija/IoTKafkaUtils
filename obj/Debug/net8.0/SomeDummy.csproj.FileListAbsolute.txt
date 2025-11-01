@@ -1,0 +1,14 @@
+C:\Users\lsrijak\source\repos\SomeDummy\obj\Debug\net8.0\SomeDummy.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\lsrijak\source\repos\SomeDummy\obj\Debug\net8.0\SomeDummy.AssemblyInfoInputs.cache
+C:\Users\lsrijak\source\repos\SomeDummy\obj\Debug\net8.0\SomeDummy.AssemblyInfo.cs
+C:\Users\lsrijak\source\repos\SomeDummy\obj\Debug\net8.0\SomeDummy.csproj.CoreCompileInputs.cache
+C:\Users\lsrijak\source\repos\SomeDummy\bin\Debug\net8.0\SomeDummy.exe
+C:\Users\lsrijak\source\repos\SomeDummy\bin\Debug\net8.0\SomeDummy.deps.json
+C:\Users\lsrijak\source\repos\SomeDummy\bin\Debug\net8.0\SomeDummy.runtimeconfig.json
+C:\Users\lsrijak\source\repos\SomeDummy\bin\Debug\net8.0\SomeDummy.dll
+C:\Users\lsrijak\source\repos\SomeDummy\bin\Debug\net8.0\SomeDummy.pdb
+C:\Users\lsrijak\source\repos\SomeDummy\obj\Debug\net8.0\SomeDummy.dll
+C:\Users\lsrijak\source\repos\SomeDummy\obj\Debug\net8.0\refint\SomeDummy.dll
+C:\Users\lsrijak\source\repos\SomeDummy\obj\Debug\net8.0\SomeDummy.pdb
+C:\Users\lsrijak\source\repos\SomeDummy\obj\Debug\net8.0\SomeDummy.genruntimeconfig.cache
+C:\Users\lsrijak\source\repos\SomeDummy\obj\Debug\net8.0\ref\SomeDummy.dll

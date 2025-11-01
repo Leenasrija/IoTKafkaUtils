@@ -1,0 +1,249 @@
+Creating a database:
+CREATE DATABASE database_name;
+dropping a database:
+DROP DATABASE GeeksForGeeks;
+
+
+Creating a table:
+CREATE TABLE table_name (
+    column1 datatype constraint,
+    column2 datatype constraint,
+    ...
+);
+Constraints (e.g., PRIMARY KEY, NOT NULL, UNIQUE, DEFAULT, FOREIGN KEY)
+
+CREATE TABLE greetings (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    message VARCHAR(255)
+);
+create table students(
+	name varchar(10),
+	int id Primary key,
+	marks int);
+
+Insert into students(name, id, marks) values ('Leena', 22, 45);
+
+Data types:
+char, varhar, varchar(10), text, date, dateTime, time, binary, varbinary
+
+Oprations:
+-- Creating a sample table
+CREATE TABLE Employees (
+    EmpID INT,
+    EmpName VARCHAR(50),
+    Salary INT,
+    Bonus INT
+);
+
+-- Inserting sample data
+INSERT INTO Employees (EmpID, EmpName, Salary, Bonus)
+VALUES
+(1, 'Amit', 40000, 5000),
+(2, 'Neha', 50000, 7000),
+(3, 'Ravi', 30000, 3000);
+
+-- Using Arithmetic Operators (As operator)
+SELECT
+    EmpName,
+    Salary,
+    Bonus,
+    Salary + Bonus AS Total_Income,          -- Addition
+    Salary - Bonus AS After_Bonus_Deduction, -- Subtraction
+    Salary * 0.10 AS Ten_Percent_Salary,     -- Multiplication
+    Salary / 12 AS Monthly_Salary,           -- Division
+    Salary % 10000 AS Salary_Remainder       -- Modulus
+FROM Employees;
+
+Set Operator:
+-- Increase salary by 5000 (+=)
+UPDATE Employees
+SET Salary = Salary + 5000;
+
+Special operators:
+-- Example 1: BETWEEN operator
+SELECT * FROM Students
+WHERE Marks BETWEEN 60 AND 90;
+
+-- Example 2: IN operator
+SELECT * FROM Students
+WHERE Name IN ('Amit', 'Ravi');
+
+-- Example 3: LIKE operator
+SELECT * FROM Students
+WHERE Name LIKE 'N%';  -- Names starting with N
+
+-- Example 4: IS NULL operator
+SELECT * FROM Students
+WHERE Marks IS NULL;
+
+-- Example 5: EXISTS operator
+SELECT * FROM Students s
+WHERE EXISTS (
+    SELECT * FROM Students
+    WHERE Marks > 80
+);
+
+HAVING clause filters results after applying aggregate functions. Unlike WHERE, which filters individual rows, HAVING works with aggregated results.
+SELECT AVG(Salary) AS Average_Salary
+FROM Employee
+HAVING AVG(Salary) > 55000;
+
+SELECT SUM(Salary) AS Total_Salary, AVG(Salary) AS Average_Salary
+FROM Employee
+HAVING SUM(Salary) >= 250000 AND AVG(Salary) > 55000;
+
+SELECT * FROM students ORDER BY age DESC , name ASC;
+
+SELECT column1, aggregate_function(column2)
+FROM table_name
+WHERE condition
+GROUP BY column1, column2;
+
+SELECT subject, COUNT(*) AS Student_Count
+FROM Student
+GROUP BY subject;
+
+we have a list of students, but we want to skip the first 2 rows and fetch the next 2 students based on their age.
+SELECT * 
+FROM Student 
+ORDER BY age 
+LIMIT 2 OFFSET 2;
+
+ to find the third-highest age from your Student table. We can do this using LIMIT along with ORDER BY.
+ SELECT age FROM Student  
+ORDER BY age LIMIT 2, 1;  
+
+SELECT DISTINCT column1, column2 
+FROM table_name
+
+SELECT TOP 4*
+FROM Employee;
+
+SELECT * FROM Employee
+LIMIT 2 OFFSET 2;
+i.e., OFFSET 2 means, the initial 2 rows are excluded or avoided
+
+Retrieve the records of employees from the employee table whose city names do not start with the letter 'A'.
+SELECT * FROM employee WHERE emp_city NOT LIKE 'A%';
+
+SELECT * FROM employee WHERE emp_id BETWEEN 101 AND 104;
+
+Mostly be used in combo with sub queries:
+SELECT *FROM employee
+WHERE emp_city = 'Varanasi'
+       AND emp_id >= ALL (
+            SELECT emp_id
+            FROM employee
+            WHERE emp_city = 'Varanasi'
+  );
+
+  SELECT * FROM employee WHERE emp_id = ANY
+                (SELECT emp_id FROM employee WHERE emp_city = 'Varanasi');
+
+                SELECT emp_name FROM employee WHERE EXISTS
+                (SELECT emp_id FROM employee WHERE emp_city = 'Patna');
+
+                Retrieve the records of employees from the employee table where the emp_id is less than any of the emp_id values from employees located in 'Patna'.
+
+Query:
+
+SELECT * FROM employee WHERE emp_id < SOME 
+                (SELECT emp_id FROM employee WHERE emp_city = 'Patna');
+
+                SELECT LTRIM('----GeeksforGeeks', '-') AS TrimmedString;
+
+                SELECT * FROM Employees
+WHERE Salary = (SELECT MAX(Salary) FROM Employees);
+Output: Returns the employee(s) with the highest salary.
+
+SELECT * FROM Employees
+WHERE DepartmentID IN (SELECT DepartmentID FROM Departments WHERE Location = 'New York');
+Output: Fetches employees working in all New York departments.
+
+Corrrelated subquery:
+SELECT e.Name, e.Salary
+FROM Employees e
+WHERE e.Salary > (SELECT AVG(Salary) 
+                  FROM Employees 
+                  WHERE DepartmentID = e.DepartmentID);
+Output: Returns employees earning more than the average salary of their own department.
+
+SELECT NAME, LOCATION, PHONE_NUMBER 
+FROM Student 
+WHERE ROLL_NO IN (
+    SELECT ROLL_NO FROM New_Student WHERE SECTION = 'A'
+);
+
+DELETE FROM Student
+WHERE ROLL_NO IN (
+    SELECT ROLL_NO FROM Student WHERE ROLL_NO <= 101 OR ROLL_NO = 201
+);
+
+UPDATE Student
+SET NAME = 'Geeks'
+WHERE LOCATION IN (
+    SELECT LOCATION FROM Student WHERE LOCATION IN ('Salem', 'Delhi')
+);
+
+SELECT NAME, PHONE_NUMBER
+FROM (
+    SELECT NAME, PHONE_NUMBER, LOCATION 
+    FROM Student 
+    WHERE LOCATION LIKE 'C%'
+) AS subquery_table;
+
+SELECT s.NAME, s.LOCATION, ns.SECTION
+FROM Student s
+INNER JOIN (
+    SELECT ROLL_NO, SECTION 
+    FROM New_Student WHERE SECTION = 'A'
+) ns
+ON s.ROLL_NO = ns.ROLL_NO;
+Output
+
+NAME	LOCATION	SECTION
+Ravi	Salem	A
+Raj	Coimbatore	A
+
+This query will return records where the last name starts with A, B, or C.
+
+Query
+
+SELECT * FROM Customer WHERE LastName REGEXP '[A-C]';
+
+This query retrieves customers whose last names do not contain the letters Y or Z.
+
+Query
+
+SELECT * FROM Students WHERE LastName NOT LIKE '%[y-z]%';
+
+Joins:
+SELECT StudentCourse.COURSE_ID, Student.NAME, Student.AGE FROM Student
+INNER JOIN StudentCourse
+ON Student.ROLL_NO = StudentCourse.ROLL_NO;
+
+SELECT Student.NAME,StudentCourse.COURSE_ID 
+FROM Student
+LEFT JOIN StudentCourse 
+ON StudentCourse.ROLL_NO = Student.ROLL_NO;
+
+SELECT Student.NAME,StudentCourse.COURSE_ID 
+FROM Student
+RIGHT JOIN StudentCourse 
+ON StudentCourse.ROLL_NO = Student.ROLL_NO;
+
+SELECT Student.NAME,StudentCourse.COURSE_ID 
+FROM Student
+FULL JOIN StudentCourse 
+ON StudentCourse.ROLL_NO = Student.ROLL_NO;
+
+In general, if table A has m rows and table B has n rows, CROSS JOIN result will have m × n rows.
+
+Query:
+
+SELECT * 
+FROM Customer
+CROSS JOIN Orders;
+
+SELECT CONCAT('John', ' ', 'Doe') AS FullName;
+SELECT CHAR_LENGTH('Hello') AS StringLength;

@@ -1,0 +1,70 @@
+{
+  "format": 1,
+  "restore": {
+    "C:\\Users\\lsrijak\\source\\repos\\SomeDummy\\SomeDummy.csproj": {}
+  },
+  "projects": {
+    "C:\\Users\\lsrijak\\source\\repos\\SomeDummy\\SomeDummy.csproj": {
+      "version": "1.0.0",
+      "restore": {
+        "projectUniqueName": "C:\\Users\\lsrijak\\source\\repos\\SomeDummy\\SomeDummy.csproj",
+        "projectName": "SomeDummy",
+        "projectPath": "C:\\Users\\lsrijak\\source\\repos\\SomeDummy\\SomeDummy.csproj",
+        "packagesPath": "C:\\Users\\lsrijak\\.nuget\\packages\\",
+        "outputPath": "C:\\Users\\lsrijak\\source\\repos\\SomeDummy\\obj\\",
+        "projectStyle": "PackageReference",
+        "configFilePaths": [
+          "C:\\Users\\lsrijak\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
+        ],
+        "originalTargetFrameworks": [
+          "net8.0"
+        ],
+        "sources": {
+          "C:\\Program Files (x86)\\Microsoft SDKs\\NuGetPackages\\": {},
+          "C:\\Users\\lsrijak\\source\\repos\\Allegion.IoT.Nuget\\src\\Allegion.IoT.IoTServicesClient\\bin\\Debug": {},
+          "https://api.nuget.org/v3/index.json": {},
+          "https://ircost.pkgs.visualstudio.com/_packaging/Allegion/nuget/v3/index.json": {}
+        },
+        "frameworks": {
+          "net8.0": {
+            "targetAlias": "net8.0",
+            "projectReferences": {}
+          }
+        },
+        "warningProperties": {
+          "warnAsError": [
+            "NU1605"
+          ]
+        },
+        "restoreAuditProperties": {
+          "enableAudit": "true",
+          "auditLevel": "low",
+          "auditMode": "direct"
+        }
+      },
+      "frameworks": {
+        "net8.0": {
+          "targetAlias": "net8.0",
+          "imports": [
+            "net461",
+            "net462",
+            "net47",
+            "net471",
+            "net472",
+            "net48",
+            "net481"
+          ],
+          "assetTargetFallback": true,
+          "warn": true,
+          "frameworkReferences": {
+            "Microsoft.NETCore.App": {
+              "privateAssets": "all"
+            }
+          },
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\8.0.200/PortableRuntimeIdentifierGraph.json"
+        }
+      }
+    }
+  }
+}
